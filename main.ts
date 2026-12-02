@@ -42,6 +42,19 @@ function checkLine(line: string, where: string): void {
   if (!line.includes("no longer your GPS")) {
     throw new Error(`${where}: line must keep the GPS giving up`);
   }
+  if (!line.includes("witness")) {
+    throw new Error(`${where}: line must keep the device as a witness`);
+  }
+  if (!line.includes("Turn left if you dare")) {
+    throw new Error(`${where}: line must keep the dare at the end`);
+  }
+  // The judge has heard the stock lines a thousand times; none of
+  // them may sneak into this one.
+  for (const stale of ["recalculat", "signal", "fastest route"]) {
+    if (line.toLowerCase().includes(stale)) {
+      throw new Error(`${where}: line must not use the stock line "${stale}"`);
+    }
+  }
 }
 
 checkLine(LINE, "entry");
